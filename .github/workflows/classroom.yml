@@ -1,0 +1,160 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: File imports without errors
+      id: file-imports-without-errors
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: File imports without errors
+        setup-command: pip install pytest --quiet
+        command: pytest tests/test_task.py::test_file_imports_without_errors -v
+        timeout: 10
+        max-score: 0
+    - name: 'Task 1: count_up_to basic'
+      id: task-1-count-up-to-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 1: count_up_to basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_count_up_to_basic -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 1: count_up_to returns list'
+      id: task-1-count-up-to-returns-list
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 1: count_up_to returns list'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_count_up_to_returns_list -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 1: count_up_to larger values'
+      id: task-1-count-up-to-larger
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 1: count_up_to larger values'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_count_up_to_larger -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 2: sum_of_numbers basic'
+      id: task-2-sum-of-numbers-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 2: sum_of_numbers basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_sum_of_numbers_basic -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 2: sum_of_numbers larger values'
+      id: task-2-sum-of-numbers-larger
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 2: sum_of_numbers larger values'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_sum_of_numbers_larger -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 3: count_down basic'
+      id: task-3-count-down-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 3: count_down basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_count_down_basic -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 3: count_down returns list'
+      id: task-3-count-down-returns-list
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 3: count_down returns list'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_count_down_returns_list -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 4: fizzbuzz_list basic'
+      id: task-4-fizzbuzz-list-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 4: fizzbuzz_list basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_fizzbuzz_list_basic -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 4: fizzbuzz_list FizzBuzz at 15'
+      id: task-4-fizzbuzz-list-fizzbuzz
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 4: fizzbuzz_list FizzBuzz at 15'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_fizzbuzz_list_fizzbuzz -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 4: fizzbuzz_list returns list'
+      id: task-4-fizzbuzz-list-returns-list
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 4: fizzbuzz_list returns list'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_fizzbuzz_list_returns_list -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 5: count_even_numbers'
+      id: task-5-count-even-numbers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 5: count_even_numbers'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_count_even_numbers_basic -v
+        timeout: 10
+        max-score: 15
+    - name: 'Task 6: repeat_string basic'
+      id: task-6-repeat-string-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 6: repeat_string basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_repeat_string_basic -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 6: repeat_string zero'
+      id: task-6-repeat-string-zero
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 6: repeat_string zero'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_repeat_string_zero -v
+        timeout: 10
+        max-score: 5
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        FILE-IMPORTS-WITHOUT-ERRORS_RESULTS: "${{steps.file-imports-without-errors.outputs.result}}"
+        TASK-1-COUNT-UP-TO-BASIC_RESULTS: "${{steps.task-1-count-up-to-basic.outputs.result}}"
+        TASK-1-COUNT-UP-TO-RETURNS-LIST_RESULTS: "${{steps.task-1-count-up-to-returns-list.outputs.result}}"
+        TASK-1-COUNT-UP-TO-LARGER_RESULTS: "${{steps.task-1-count-up-to-larger.outputs.result}}"
+        TASK-2-SUM-OF-NUMBERS-BASIC_RESULTS: "${{steps.task-2-sum-of-numbers-basic.outputs.result}}"
+        TASK-2-SUM-OF-NUMBERS-LARGER_RESULTS: "${{steps.task-2-sum-of-numbers-larger.outputs.result}}"
+        TASK-3-COUNT-DOWN-BASIC_RESULTS: "${{steps.task-3-count-down-basic.outputs.result}}"
+        TASK-3-COUNT-DOWN-RETURNS-LIST_RESULTS: "${{steps.task-3-count-down-returns-list.outputs.result}}"
+        TASK-4-FIZZBUZZ-LIST-BASIC_RESULTS: "${{steps.task-4-fizzbuzz-list-basic.outputs.result}}"
+        TASK-4-FIZZBUZZ-LIST-FIZZBUZZ_RESULTS: "${{steps.task-4-fizzbuzz-list-fizzbuzz.outputs.result}}"
+        TASK-4-FIZZBUZZ-LIST-RETURNS-LIST_RESULTS: "${{steps.task-4-fizzbuzz-list-returns-list.outputs.result}}"
+        TASK-5-COUNT-EVEN-NUMBERS_RESULTS: "${{steps.task-5-count-even-numbers.outputs.result}}"
+        TASK-6-REPEAT-STRING-BASIC_RESULTS: "${{steps.task-6-repeat-string-basic.outputs.result}}"
+        TASK-6-REPEAT-STRING-ZERO_RESULTS: "${{steps.task-6-repeat-string-zero.outputs.result}}"
+      with:
+        runners: file-imports-without-errors,task-1-count-up-to-basic,task-1-count-up-to-returns-list,task-1-count-up-to-larger,task-2-sum-of-numbers-basic,task-2-sum-of-numbers-larger,task-3-count-down-basic,task-3-count-down-returns-list,task-4-fizzbuzz-list-basic,task-4-fizzbuzz-list-fizzbuzz,task-4-fizzbuzz-list-returns-list,task-5-count-even-numbers,task-6-repeat-string-basic,task-6-repeat-string-zero
